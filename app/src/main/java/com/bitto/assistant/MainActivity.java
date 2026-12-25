@@ -130,26 +130,43 @@ public class MainActivity extends Activity {
     }
 
     void listen() {
-        if (!ready || isFinishing()) return;
+    if (!ready || isFinishing()) return;
 
-        try {
-            Intent intent = new Intent(
-                RecognizerIntent.ACTION_RECOGNIZE_SPEECH
-            );
-            intent.putExtra(
-                RecognizerIntent.EXTRA_LANGUAGE,
-                "hi-IN"
-            );
-            intent.putExtra(
-                RecognizerIntent.EXTRA_LANGUAGE_MODEL,
-                RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
-            );
-            speech.startListening(intent);
-            status.setText("बिट्टो सुन रही है...");
-        } catch (Exception e) {
-            status.setText("माइक्रोफोन शुरू नहीं हुआ");
-        }
+    try {
+        Intent intent = new Intent(
+            RecognizerIntent.ACTION_RECOGNIZE_SPEECH
+        );
+
+        intent.putExtra(
+            RecognizerIntent.EXTRA_LANGUAGE, "hi-IN"
+        );
+
+        intent.putExtra(
+            RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+            RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
+        );
+
+        intent.putExtra(
+            RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS,
+            60000L
+        );
+
+        intent.putExtra(
+            RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS,
+            2500L
+        );
+
+        intent.putExtra(
+            RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS,
+            5000L
+        );
+
+        speech.startListening(intent);
+
+    } catch (Exception e) {
+        status.setText("बिट्टो सुन नहीं पा रही");
     }
+}
 
     void answer(String command) {
         String reply = "जी मैम, बताइए क्या करना है।";
